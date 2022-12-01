@@ -1,0 +1,18 @@
+#!/bin/sh
+
+
+if [ $# -eq 0 ];
+then
+	echo "provide a day argument"
+	exit 1
+fi
+
+FILE=src/day${1}.py
+
+cp src/template.py $FILE 
+
+echo "created file:" $FILE
+
+
+
+
