@@ -19,7 +19,7 @@ def part2(data):
 def read_input(day):
 	fname = f'src/input{day}'
 	with open(fname, 'r') as file:
-		data = file.readlines()
+		data = [line.rstrip() for line in file.readlines()]
 	return data
 
 
