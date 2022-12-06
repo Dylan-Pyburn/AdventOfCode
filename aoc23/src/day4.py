@@ -30,4 +30,3 @@ def part2(data):
 
 	return total 
 
-
