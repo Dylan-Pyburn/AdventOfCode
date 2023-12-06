@@ -26,8 +26,6 @@ if __name__ == '__main__':
 		print(f'ImportError: {ie}')
 	except FileNotFoundError as fnfe:
 		print(f'FileNotFoundError: {fnfe}')
-	except Exception as exc:
-		print(exc)
 		
 		
 		

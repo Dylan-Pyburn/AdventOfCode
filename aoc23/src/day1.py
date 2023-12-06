@@ -1,36 +1,37 @@
-import sys
-
 
 def part1(data):
-	max = 0
-	curr = 0
 
-	data.append('')
-	for line in data:
-		if line == '':
-			if curr > max: max = curr
-			curr = 0
-		else:
-			curr += int(line)
+	total = 0
+	
+	for d in data:
+		digits = []
+		for c in d:
+			if c.isdigit():
+				digits.append(int(c))
 
-	return max
+		total += digits[0]*10 + digits[-1]
+	
+	return total
 
 
 
 def part2(data):
-	vals = []
-	curr = 0
-	
-	
-	for line in data:
-		if line  == '':
-			vals.append(curr)
-			curr = 0
-		else:
-			curr += int(line)
+	total = 0
 
-	vals = sorted(vals)
-	total = vals[-1] + vals[-2] + vals[-3]
-	return 	total
+	for line in data:
+		digits = []
+		
+		for i,c in enumerate(line):
+			if c.isdigit():
+				digits.append(int(c))
+			else:
+				for j,n in enumerate(['one','two','three','four','five','six','seven','eight','nine']):
+					if line[i:].startswith(n):
+						digits.append(int(j+1))
+	
+		total += digits[0]*10 + digits[-1]
+
+	return total
+
 
 
