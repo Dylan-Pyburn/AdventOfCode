@@ -8,7 +8,7 @@ def part1(data):
 
 	for i in range(len(data)):
 		valid = True
-		game = data[i][data[i].index(':')+2:]
+		game = data[i].split(':')[1]
 
 		balls = []
 		rounds = game.split(';')
@@ -32,8 +32,10 @@ def part2(data):
 	total = 0
 
 	for line in data:
-		game = line[line.index(':')+2:]
+		game = line.split(':')[1]
 
+		mins = {'red':0, 'blue':0, 'green':0}
+		
 		balls = []
 		rounds = game.split(';')
 		for r in rounds:

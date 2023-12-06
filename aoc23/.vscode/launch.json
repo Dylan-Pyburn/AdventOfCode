@@ -20,7 +20,7 @@
             "console": "integratedTerminal",
             "justMyCode": true,
 
-            "args": ["5"]
+            "args": ["2"]
         }
     ]
 }
