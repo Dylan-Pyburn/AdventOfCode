@@ -18,10 +18,10 @@ if __name__ == '__main__':
 		print(f'Part 1: {part1(data)}') # type: ignore
 		print(f'Part 2: {part2(data)}')	# type: ignore
 	
-	except IndexError:
-		print('run program with a day as arg')
-	except ValueError as ve:
-		print(f'ValueError: day argument must be an int')
+	#except IndexError:
+	#	print('run program with a day as arg')
+	#except ValueError as ve:
+	#	print(f'ValueError: day argument must be an int')
 	except ImportError as ie:
 		print(f'ImportError: {ie}')
 	except FileNotFoundError as fnfe:
