@@ -22,8 +22,37 @@ def part1(data):
 	
 	return total
 
-
+'''
+Similar to the first solution (below). O(n) in the worst case that there is only one or no winning times.
+In the best case, the first and last wins are close to the beginning and end
+'''
 def part2(data):
+
+	times = data[0].split()[1:]
+	dists = data[1].split()[1:]
+
+	time = int(''.join(times))
+	dist = int(''.join(dists))
+
+
+	first = 0
+	last = 0
+
+	for t in range(1, time):
+		dx = t * (time-t)
+		if dx > dist:
+			first = t
+			break
+	
+	for t in range(time, 0, -1):
+		dx = t * (time-t)
+		if dx > dist:
+			last = t
+			break
+
+	return last - first + 1
+
+def part2_slow(data):
 
 	times = data[0].split()[1:]
 	dists = data[1].split()[1:]
@@ -37,6 +66,9 @@ def part2(data):
 		dx = t * (time-t)
 		if dx > dist:
 			wins += 1
+			
+		if dx <= dist and wins > 0:
+			break
 	
 	return wins
 
