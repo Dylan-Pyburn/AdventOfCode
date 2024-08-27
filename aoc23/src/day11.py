@@ -51,22 +51,8 @@ def part1(data):
 
 
 def part2(data):
-	data = [list(line) for line in data]
 	emptyRows = getEmptyRows(data)
 	emptyCols = getEmptyCols(data)
-
-	emptyRows = getEmptyRows(data)
-	for i in emptyRows:
-		for _ in range(9):
-			data.insert(i, ['.']*len(data[0]))
-	
-	# empty columns
-	emptyCols = getEmptyCols(data)
-	for i in emptyCols:
-		for _ in range(9):
-			for row in data:
-				row.insert(i,'.')
-
 	galaxies  = getAllGalaxies(data)
 
 	total = 0
@@ -74,19 +60,15 @@ def part2(data):
 		for j in range(i+1, len(galaxies)):
 			ra,ca = galaxies[i]
 			rb,cb = galaxies[j]
-			
-			subtotal = abs(rb-ra) + abs(cb-ca)
-			'''
-			for row in emptyRows:
-				if ra < row < rb:
-					subtotal += 10
-			for col in emptyCols:
-				if ca < col < cb:
-					subtotal += 10
-			'''
-			print((ra,ca), (rb,cb), subtotal, total)
-			total += subtotal
 
+			subtotal = abs(cb-ca) + abs(rb-ra)
+			for row in emptyRows:
+				if min(ra, rb) < row < max(ra, rb):
+					subtotal += 999999
+			for col in emptyCols:
+				if min(ca, cb) < col < max(ca, cb):
+					subtotal += 999999
+			total += subtotal
 		
 
 	return total

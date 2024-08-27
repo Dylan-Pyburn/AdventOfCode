@@ -1,4 +1,5 @@
 import sys
+import time
 
 def get_input(day):
 	fname = f'src/input{day}'
@@ -9,6 +10,8 @@ def get_input(day):
 
 if __name__ == '__main__':
 	try:
+		startTime = time.time()
+
 		args	= sys.argv[1:]
 		day 	= int(args[0])
 		data	= get_input(day)
@@ -17,6 +20,8 @@ if __name__ == '__main__':
 		
 		print(f'Part 1: {part1(data)}') # type: ignore
 		print(f'Part 2: {part2(data)}')	# type: ignore
+
+		print('---- %5.4f seconds ---' % (time.time() - startTime))
 	
 	#except IndexError:
 	#	print('run program with a day as arg')
