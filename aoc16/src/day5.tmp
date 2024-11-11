@@ -1,0 +1,49 @@
+from hashlib import md5
+
+def getHex(door, index):
+	
+	out = '9'*10
+	while out[:5] != '0'*5:
+		
+		code = door + str(index)
+		b = bytes(code, 'utf-8')
+		out = md5(b).hexdigest()
+
+		index += 1
+	
+	return out
+
+
+
+def part1(data):
+	door = data[0]
+	password = ''
+
+	index = 0
+	while len(password) < 8:
+		
+		code = door + str(index)
+		b = bytes(code, 'utf-8')
+		out = md5(b).hexdigest()
+
+		if out[:5] == '00000':
+			password += out[5]
+			print(password, code, out)
+
+		index += 1
+	
+	return password
+	
+
+
+def part2(data):
+	door = data[0]
+	password = '_'*8
+
+	index = 0
+	while '_' in password:
+		
+		code = door + str(index)
+		b=
+
+
