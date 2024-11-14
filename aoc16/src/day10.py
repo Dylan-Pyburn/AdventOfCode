@@ -1,4 +1,14 @@
-from collections import defaultdict
+
+class Bin:
+	
+	def __init__(self, name):
+		self.name		= name
+		self.chips		= []
+
+	def receive_chip(self, chip):
+		if not chip in self.chips:
+			self.chips.append(chip)
+
 
 class Bot:
 
@@ -17,17 +27,7 @@ class Bot:
 
 	def high_chip(self):
 		return max(self.chips)
-
 	
-class Bin:
-	
-	def __init__(self, name):
-		self.name		= name
-		self.chips		= []
-
-	def receive_chip(self, chip):
-		if not chip in self.chips:
-			self.chips.append(chip)
 
 #================================================
 
@@ -75,14 +75,14 @@ def pass_chips(bot):
 	#---- low -----
 	bot.low.receive_chip(bot.low_chip())
 	if bot.low is Bin:
-		return	
+		pass	
 	else:
 		pass_chips(bot.low)
 
 	#---- high ----
 	bot.high.receive_chip(bot.high_chip())
 	if bot.high is Bin:
-		return
+		pass
 	else:
 		pass_chips(bot.high)
 
