@@ -20,7 +20,8 @@
             "console": "integratedTerminal",
             "justMyCode": true,
 
-            "args": ["1"]
+            //"args": ["10", "src/in10.tmp"]
+            "args": ["11"]
         }
     ]
 }
