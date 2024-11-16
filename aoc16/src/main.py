@@ -11,20 +11,34 @@ def get_input(day:int, fname:str=None) -> list:
 
 if __name__ == '__main__':
 	try:
+		#---- init ------------------------------
 		args	= sys.argv[1:]
 		day 	= int(args[0])
 		fname	= args[1] if len(args) > 1 else None
 		data	= get_input(day, fname)
 
-		startTime = time.time()
-
+		#---- start -----------------------------
+		time_start = time.time()
 		exec(f'from day{day} import part1, part2')
 		
-		print(f'Part 1: {part1(data)}') # type: ignore
-		print(f'Part 2: {part2(data)}')	# type: ignore
+		#---- solve 1 ---------------------------
+		answer1 = part1(data)
+		time1	= time.time()
+		print(f'Part 1: {answer1}') # type: ignore
 
-		print('---- %5.4f seconds ---' % (time.time() - startTime))
+		#---- solve 2 ---------------------------
+		answer2 = part2(data)
+		time2	= time.time()
+		print(f'Part 2: {answer2}')	# type: ignore
+
+		#---- time ------------------------------
+		time_part1	= time1 - time_start
+		time_part2	= time2 - time1
+		time_total	= time_part1 + time_part2
+		print('---- %5.4f seconds [%5.4fs + %5.4fs]' %(time_total, time_part1, time_part2))
 	
+
+
 	#except IndexError:
 	#	print('run program with a day as arg')
 	#except ValueError as ve:
