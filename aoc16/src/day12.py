@@ -15,7 +15,6 @@ class Register:
 
 		super().__setattr__(name, value)
 
-
 	def set(self, value:int):
 		self.value = value
 
@@ -27,9 +26,8 @@ class Register:
 			self.value -= 1
 
 #================================================
-#	Instructions
 
-def init(**kwargs) -> list[Register]:
+def init_regs(**kwargs) -> list[Register]:
 	registers = {}
 	for name in ['a','b','c','d']:
 		val = kwargs[name] if name in kwargs else 0
@@ -66,7 +64,7 @@ def run(data, registers):
 
 def part1(data):
 	data			= [line.split() for line in data]
-	registers		= init()
+	registers		= init_regs()
 	run(data, registers)
 	
 	return registers['a'].value
@@ -74,7 +72,7 @@ def part1(data):
 
 def part2(data):
 	data			= [line.split() for line in data]
-	registers		= init(c=1)
+	registers		= init_regs(c=1)
 	run(data, registers)
 	
 	return registers['a'].value
