@@ -116,6 +116,7 @@ def shortest_path(grid):
 	# no path found
 	return None
 
+
 ''' perform basic bfs to return all unique cells that can be visited in X steps, including start'''
 def bfs(initial_grid, step_limit=50):
 	seen = set(initial_grid.tail)
