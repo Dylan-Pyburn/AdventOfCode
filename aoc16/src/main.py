@@ -24,18 +24,18 @@ if __name__ == '__main__':
 		#---- solve 1 ---------------------------
 		answer1 = part1(data)
 		time1	= time.time()
-		print(f'Part 1: {answer1}') # type: ignore
+		diff1	= time1 - time_start
+		print(f'[{diff1:07.4f}s] Part 1: {answer1}') # type: ignore
 
 		#---- solve 2 ---------------------------
 		answer2 = part2(data)
-		time2	= time.time()
-		print(f'Part 2: {answer2}')	# type: ignore
+		time2 	= time.time()
+		diff2	= time2 - time1
+		print(f'[{diff2:07.4f}s] Part 2: {answer2}')	# type: ignore
 
 		#---- time ------------------------------
-		time_part1	= time1 - time_start
-		time_part2	= time2 - time1
-		time_total	= time_part1 + time_part2
-		print('---- %5.4f seconds [%5.4fs + %5.4fs]' %(time_total, time_part1, time_part2))
+		time_total	= diff1 + diff2
+		print(f'-------- [{time_total:07.4f}s] --------')
 	
 
 
