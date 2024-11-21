@@ -31,7 +31,7 @@ def get_code(salt, index, extra_times):
 	return code
 	
 
-def solve1(salt, extra_times=0, show=False):
+def solve(salt, extra_times=0, show=False):
 	num_keys = 0
 	check = {}
 
@@ -68,10 +68,10 @@ def solve1(salt, extra_times=0, show=False):
 
 def part1(data):
 	salt 	= data[0]
-	return	solve1(salt, show=False)
+	return	solve(salt, show=False)
 
 def part2(data):
 	salt 	= data[0]
-	return	solve1(salt, extra_times=2016)
+	return	solve(salt, extra_times=2016)
 
 
