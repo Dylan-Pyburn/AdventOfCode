@@ -3,6 +3,8 @@ from hashlib import md5
 DIR_MAP			= {0:'U', 1:'D', 2:'L', 3:'R'}
 DIRS			= {'U':(0,1), 'D':(0,-1), 'L':(-1,0), 'R':(1,0)}
 
+#====================================================================
+
 def get_code(salt, length=4):
 	bcode		= bytes(salt, 'utf-8')
 	return md5(bcode).hexdigest()[:length]
@@ -22,9 +24,13 @@ def get_next_cells(salt, curr, rows, cols):
 	
 	return possible
 			
+#--------------------------------------------------------------------
 
 def traverse(path, curr, goal, rows, cols, minmax):
-
+	''' Return the shortest or longest path.
+			- minmax = min -> shortest
+			         = max -> longest
+	'''
 	if curr == goal:
 		return path
 
@@ -40,12 +46,9 @@ def traverse(path, curr, goal, rows, cols, minmax):
 
 	return minmax(paths.values(), key=lambda x : len(x))
 
+#====================================================================
 
 def solve(data, minmax):
-	''' Return the shortest or longest path.
-			- minmax = min -> shortest
-			         = max -> longest
-	'''
 	assert minmax in [min, max]
 
 	passcode		= data[0]
@@ -56,6 +59,7 @@ def solve(data, minmax):
 	res = traverse(passcode, start, goal, rows, cols, minmax)
 	return res.removeprefix(passcode)
 
+#====================================================================
 
 def part1(data):
 	return solve(data, min)
