@@ -1,4 +1,8 @@
 
+def parse(data):
+	pass
+
+
 def part1(data):
 	pass
 
