@@ -13,6 +13,9 @@ def is_equation(num, eqn, p2=False):
 	if len(eqn) == 1:
 		return num == eqn[0]
 	
+	if eqn[0] >= num:
+		return False
+
 	a, b, c = eqn[0], eqn[1], eqn[2:]
 
 	if is_equation(num, [a+b] + c, p2):
