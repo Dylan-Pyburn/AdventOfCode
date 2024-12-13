@@ -89,24 +89,22 @@ def part2(data):
 
 		# if there is open space, move the block
 		if start <= j:
+			# update spaces to shrink gap and update its start index
 			spaces[k + block_size] = spaces[k] - block_size
 			del spaces[k]
+
+			# move each item 
 			while i > j:
 				disk[k] = disk[i]
 				disk[i] = '.'
 				i -= 1
 				k += 1
-				#print(''.join(disk))
 
 		# point i to the next block we should try to move
-		while i >= 0 and (disk[i] == '.' or int(disk[i]) >= int(curr)):
+		while i >= 1 and (disk[i] == '.' or int(disk[i]) >= int(curr)):
 			i -= 1
 		j = i - 1
 		curr = disk[i]
 
 
 	return get_checksum(disk)
-		
-
-
-
