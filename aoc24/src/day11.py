@@ -26,14 +26,6 @@ def solve(stones, blinks):
 
 	return len(stones)
 
-
-def part1(data):
-	stones = parse(data)
-
-	return solve(stones, 25)
-
-#--------------------------------------------------------------------
-
 MEM = {}
 def solve2(stone, blinks):
 	if (stone,blinks) in MEM:
@@ -57,6 +49,15 @@ def solve2(stone, blinks):
 
 	MEM[(stone, blinks)] = total
 	return total
+
+
+def part1(data):
+	stones = parse(data)
+
+	return sum(solve2(stone, 25) for stone in stones)
+	return solve(stones, 25)
+
+#--------------------------------------------------------------------
 
 def part2(data):
 	stones = parse(data)
