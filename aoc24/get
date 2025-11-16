@@ -1,0 +1,13 @@
+#! /bin/python3
+
+import requests
+
+
+YEAR = 2024
+
+url = f"https://adventofcode.com/{YEAR}/day/1/input"
+
+response = requests.get(url)
+
+print(repsonse.text)
+
