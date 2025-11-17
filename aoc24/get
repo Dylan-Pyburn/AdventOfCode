@@ -2,12 +2,23 @@
 
 import requests
 
-
+SESSION_ID_FILE = 'session_id'
 YEAR = 2024
 
+def get_cookie(filename=SESSION_ID_FILE):
+    with open(filename, 'r') as infile:
+        cookie = infile.readline().strip()
+    return {"session" : f'session={cookie}'}
+
+
 url = f"https://adventofcode.com/{YEAR}/day/1/input"
+cookie = get_cookie()
 
-response = requests.get(url)
+print(url)
 
-print(repsonse.text)
+
+print(cookie)
+
+response = requests.get(url, cookies=cookie)
+print(response.text)
 
