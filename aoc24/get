@@ -7,18 +7,24 @@ YEAR = 2024
 
 def get_cookie(filename=SESSION_ID_FILE):
     with open(filename, 'r') as infile:
-        cookie = infile.readline().strip()
-    return {"session" : f'session={cookie}'}
+        cookie = infile.readline().rstrip()
+    #return {"session" : cookie}
+    return cookie
 
 
 url = f"https://adventofcode.com/{YEAR}/day/1/input"
 cookie = get_cookie()
 
-print(url)
+response = requests.get(url, headers={'Cookie':cookie})
 
+#print(response.text)
+print(type(response.text))
 
-print(cookie)
+print(response.text.rstrip())
 
-response = requests.get(url, cookies=cookie)
-print(response.text)
+with open(f'input/in1', 'w') as outfile:
+    text = response.text.rstrip().split('\n')
+    for line in text:
+        outfile.write(line+'\n')
+
 
