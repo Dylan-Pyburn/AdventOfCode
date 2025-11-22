@@ -9,7 +9,7 @@ def get_cookie(filename=SESSION_ID_FILE):
     with open(filename, 'r') as infile:
         cookie = infile.readline().rstrip()
     #return {"session" : cookie}
-    return cookie
+    retturn cookie
 
 
 url = f"https://adventofcode.com/{YEAR}/day/1/input"
