@@ -11,7 +11,7 @@ YEAR 		= 2024
 #		PUZZLE INPUT
 #================================================
 
-class InvalidCookieExpection(Exception):
+class InvalidCookieError(Exception):
     def __init__(self, error_code):
         self.error_code = error_code
     
@@ -32,7 +32,7 @@ def fetch_input(day:int):
     response	= requests.get(url, headers = {'Cookie': cookie})
     
     if response.status_code != 200:
-        raise InvalidCookieException(response.status_code)
+        raise InvalidCookieError(response.status_code)
 
     # write the file
     with open(f'input/{day}.in', 'w') as outfile:
