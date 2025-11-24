@@ -70,50 +70,53 @@ def part1(data):
         
 #--------------------------------------------------------------------
 
-def get_num_clusters(grid):
+def get_num_clusters(state):
+    total = 0
+    seen = set()
 
-    clusters = []
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            if grid[y][x] == '*':
+    def explore(x,y):
+        dirs = [(x+1,y),(x-1,y),(x,y+1),(x,y-1)]
 
-                found = False
-                for i in range(len(clusters)):
-                    for cx,cy in clusters[i]:
-                        if cx in [x+1, x-1] or cy in [y+1, y-1]:
-                            found = True
-                            break
-                    if found:
-                        clusters[i].add((x,y))
-                        break
+        seen.add((x,y))
+        
+        for dx,dy in dirs:
+            if (dx,dy) in state and not (dx,dy) in seen:
+                explore(dx,dy)
 
-                if not found:
-                    clusters.append({(x,y)})
+    for x,y in state:
+        if not (x,y) in seen:
+            total += 1
+        explore(x,y)
 
-    return len(clusters)
+    return total 
 
 
 def part2(data):
     robots = parse(data)
 
-    turn_num = 1
-    while True:
+    turn_num = 0
+    searching = True
+    while searching:
         state = get_state(robots, turn_num)
-        
-        grid = [['.' for _ in range(WIDTH)] for _ in range(HEIGHT)]
-        for x,y in state:
-            grid[y][x] = '*'
+        #state = set(s for s in state)
     
-        num_clusters = get_num_clusters(grid)
-        if num_clusters < 250:
+        num_clusters = get_num_clusters(state)
+        if num_clusters < 200:
+            grid = [['.' for _ in range(WIDTH)] for _ in range(HEIGHT)]
+            for x,y in state:
+                grid[y][x] = '*'
             for row in grid:
                 print(''.join(row))
-            print(f'turn {turn_num}')
-            input("press [ENTER] to continue...")
-
-
-        turn_num += 1
-        if turn_num % 1000 == 0:
             print(turn_num)
+            
+            cmd = input("[q] to quit, [ENTER] to continue > ")
+            if cmd == "q":
+                searching = False
+        
+        
+        if searching:
+            turn_num += 1
+            if turn_num % 1000 == 0:
+                print(turn_num)
 
- 
+    return turn_num
