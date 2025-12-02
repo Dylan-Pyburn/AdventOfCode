@@ -19,26 +19,40 @@ def part1(data):
 
             half = len(numstr) // 2
             if numstr[half:] == numstr[:half]:
-                print(i, half )
                 total += i
 
     return total
 
 #--------------------------------------------------------------------
 
-def has_repeat(num:str) -> bool:
-    # use a sliding window appraoch,
-    # max window size is half of the length
+def is_invalid(num:str) -> bool:
+    numstr = str(num)
 
-    for window in range(0, len)
+    # try different window sizes
+    for w in range(1, len(numstr)//2+1):
+        if not len(numstr) % w == 0:
+            continue
 
+        # split the number into equal size chunks
+        # max window size is half of the length
+        chunks = [numstr[i:i+w] for i in range(0, len(numstr), w)]
+    
+        if all(chunks[0] == chunks[i] for i in range(1,len(chunks))):
+            return True
+        
+    return False
 
+            
 def part2(data):
     ranges = parse(data)
 
     total = 0
     for a,b in ranges:
         for i in range(a,b+1):
-            numstr = str(i)
+
+            if is_invalid(i):
+                total += i
+
+    return total
 
 
