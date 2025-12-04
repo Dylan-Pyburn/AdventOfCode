@@ -47,8 +47,8 @@ if __name__ == '__main__':
 		time_total	= diff1 + diff2
 		print(f'-------- [{time_total:07.4f}s] --------')
 	
-	except IndexError:
-		print(f'IndexError: provide a an argument for day')
+	#except IndexError:
+		#print(f'IndexError: provide a an argument for day')
 	except ImportError as ie:
 		print(f'ImportError: {ie}')
 	except FileNotFoundError as fnfe:
