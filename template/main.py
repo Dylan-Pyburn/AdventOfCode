@@ -1,9 +1,19 @@
+import os
 import sys
 import time
+import requests
 
-def get_input(day:int, fname:str=None) -> list:
+SRC_DIR     = 'src/'
+INPUT_DIR   = 'input/'
+
+#================================================
+#		PUZZLE INPUT
+#================================================
+
+def load_input(day:int, fname:str=None) -> list:
 	if not fname:
-		fname = f'src/in{day}'
+		fname = f'{INPUT_DIR}{day}.in'
+
 	with open(fname, 'r') as infile:
 		data = [line.rstrip() for line in infile.readlines()]
 	return data
@@ -15,11 +25,11 @@ if __name__ == '__main__':
 		args	= sys.argv[1:]
 		day 	= int(args[0])
 		fname	= args[1] if len(args) > 1 else None
-		data	= get_input(day, fname)
+		data	= load_input(day, fname)
 
 		#---- start -----------------------------
 		time_start = time.time()
-		exec(f'from day{day} import part1, part2')
+		exec(f'from src.day{day} import part1, part2')
 		
 		#---- solve 1 ---------------------------
 		answer1 = part1(data)
@@ -37,12 +47,8 @@ if __name__ == '__main__':
 		time_total	= diff1 + diff2
 		print(f'-------- [{time_total:07.4f}s] --------')
 	
-
-
-	#except IndexError:
-	#	print('run program with a day as arg')
-	#except ValueError as ve:
-	#	print(f'ValueError: day argument must be an int')
+	except IndexError:
+		print(f'IndexError: provide a an argument for day')
 	except ImportError as ie:
 		print(f'ImportError: {ie}')
 	except FileNotFoundError as fnfe:
