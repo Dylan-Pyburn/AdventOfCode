@@ -13,6 +13,7 @@ with open('input4.txt') as file:
     data = file.readlines()
     data = [ line.strip() for line in data ]
 
+                    total += 1
     validCount = 0
 
     currentPassport = ''

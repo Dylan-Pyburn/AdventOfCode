@@ -2,12 +2,16 @@ def parse(data):
     pass
 
 def get_joltage(bank:str, num_batteries:int) -> int:
-
+    # -1 is a dummy index so that the very first check has a 
+    # "previous battery" to start from
     batteries = [-1]
 
     for b in range(1,num_batteries+1):
         batteries.append(batteries[b-1]+1)
 
+        # check from the battery right after the previously saved one,
+        # until the last index such that there will be room for the
+        # remaining batteries afterwards
         for i in range(batteries[b], len(bank) - num_batteries + b):
             if bank[i] > bank[batteries[b]]:
                 batteries[b] = i
@@ -25,7 +29,6 @@ def part1(data):
 
     return total
     
-
 
 def part1_original(data):
     total = 0
