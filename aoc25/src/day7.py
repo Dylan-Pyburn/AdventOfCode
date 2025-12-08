@@ -50,16 +50,13 @@ def solve(time:list, line:int, beam:int) -> int:
         return 1
 
     #--- recursive case:
-    next = line+1
-
     # split
-    if time[next][beam] == '^':
-        # split time and extend the beam
-        ans = solve(time, next, beam-1) + solve(time, next, beam+1)
+    if time[line+1][beam] == '^':
+        ans = solve(time, line+1, beam-1) + solve(time, line+1, beam+1)
 
     # no split
     else:
-        ans = solve(time, next, beam)
+        ans = solve(time, line+1, beam)
 
     MEM[(line,beam)] = ans
     return ans
