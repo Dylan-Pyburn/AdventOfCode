@@ -55,16 +55,10 @@ def solve(time:list, line:int, beam:int) -> int:
     # split
     if time[next][beam] == '^':
         # split time and extend the beam
-        time1                   = copy.deepcopy(time)
-        time2                   = copy.deepcopy(time)
-        time1[next][beam-1]     = '|'
-        time2[next][beam+1]     = '|'
-
-        ans = solve(time1, next, beam-1) + solve(time2, next, beam+1)
+        ans = solve(time, next, beam-1) + solve(time, next, beam+1)
 
     # no split
     else:
-        time[next][beam] = '|'
         ans = solve(time, next, beam)
 
     MEM[(line,beam)] = ans
