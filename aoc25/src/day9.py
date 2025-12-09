@@ -71,29 +71,46 @@ def getBorders(corners:list) -> set:
 
     return borders
 
-def check(borders:set, xb:dict, yb:dict, x, y) -> bool:
-    if (x,y) in borders:
-        return True
+MEM = {}
+def check(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
+    x3,y3 = x1,y2
+    x4,y4 = x2,y1
 
-    if not any(b > y for b in xb[x]):
-        return False
-    if not any(b < y for b in xb[x]):
-        return False
-    if not any(b > x for b in yb[y]):
-        return False
-    if not any(b < x for b in yb[y]):
-        return False
+    perimeter = getBorders([(x1,y1), (x2,y2), (x3,y3),(x4,y4)])
+    pcheck = set(b for b in borders if not b in MEM)
+
+    for x,y in perimeter:
+        if (x,y) in MEM:
+            continue
+
+        numBorders = 0
+        for dx in range(x,-1,-1):
+            if (dx,y) in borders:
+                numBorders += 1
+                break
+        
+        for dx in range(x,maxX+1):
+            if (dx,y) in borders:
+                numBorders += 1
+                break
+
+        for dy in range(y,-1,-1):
+            if (x,dy) in borders:
+                numBorders += 1
+                break
+
+        for dy in range(y,maxY+1):
+            if (x,dy) in borders:
+                numBorders += 1
+                break
     
-    return True
+        MEM[(x,y)] = numBorders == 4
+
+    return all(MEM[(x,y)] for x,y in perimeter)
 
 
 
 def part2(data):
-
-    # red cells: vertices from puzzle input
-    # green cells: borders b/w red cells
-    #   also, anything that sees a border in 3 directions
-    
     corners = parse(data)
     borders = getBorders(corners)
 
@@ -106,17 +123,17 @@ def part2(data):
         yb[y].add(x)
 
     # all four corners are in then its valid
+    maxX,maxY = getGridDimensions(corners)
     largest = 0
     for a in range(len(corners)-1):
         for b in range(1, len(corners)):
             x1,y1 = corners[a]
             x2,y2 = corners[b]
-            x3,y3 = x1,y2
-            x4,y4 = x2,y1
 
-            if check(borders,xb,yb,x3,y3) and check(borders,xb,yb,x4,y4):
-                area = (abs(x1-x2)+1) * (abs(y1-y2)+1)
-                if area > largest:
+            # much faster than checking the square first
+            area = (abs(x1-x2)+1) * (abs(y1-y2)+1)
+            if area > largest:
+                if check(borders,maxX,maxY,x1,x2,y1,y2):
                     largest = area
             
     return largest
