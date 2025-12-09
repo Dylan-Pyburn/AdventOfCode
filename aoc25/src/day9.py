@@ -47,25 +47,27 @@ def genGrid(points):
 def order(a,b):
     return min(a,b), max(a,b)
 
-def getBorders(reds:list) -> set:
+def getBorders(corners:list) -> set:
+    corners.append(corners[0])
     borders = set()
 
-    for a in range(len(reds)-1):
-        for b in range(1, len(reds)):
-            x1,y1 = reds[a]
-            x2,y2 = reds[b]
+    for i in range(len(corners)-1):
+        x1,y1 = corners[i]
+        x2,y2 = corners[i+1]
 
-            # veritcal
-            if x1 == x2:
-                y1,y2 = order(y1,y2)
-                for y in range(y1, y2+1):
-                    borders.add((x1,y))
-            
-            # horizontal
-            elif y1 == y2:
-                x1,x2 = order(x1,x2)
-                for x in range(x1,x2+1):
-                    borders.add((x,y1))
+        # veritcal
+        if x1 == x2:
+            y1,y2 = order(y1,y2)
+            for y in range(y1, y2+1):
+                borders.add((x1,y))
+
+        # horizontal
+        elif y1 == y2:
+            x1,x2 = order(x1,x2)
+            for x in range(x1,x2+1):
+                borders.add((x,y1))
+
+
 
     return borders
 
@@ -109,12 +111,8 @@ def part2(data):
         for b in range(1, len(corners)):
             x1,y1 = corners[a]
             x2,y2 = corners[b]
-
-
             x3,y3 = x1,y2
             x4,y4 = x2,y1
-            
-            
 
             if check(borders,xb,yb,x3,y3) and check(borders,xb,yb,x4,y4):
                 area = (abs(x1-x2)+1) * (abs(y1-y2)+1)
