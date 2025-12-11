@@ -24,6 +24,9 @@ def part1(data):
 #--------------------------------------------------------------------
 
 
+def order(a,b):
+    return min(a,b), max(a,b)
+
 def getGridDimensions(points):
     maxX,maxY = 0, 0
     for x,y in points:
@@ -118,15 +121,10 @@ def check(shape, x1,y1,x2,y2):
     x3,y3 = x1,y2
     x4,y4 = x2,y1
 
-    perimeter = genBorder([(x1,y1), (x2,y2), (x3,y3),(x4,y4)])
-    
-
-    '''
     for zx in range(x1,x2+1):
         for zy in range(y1,y2+1):
             if not (zx,zy) in shape:
                 return False
-    '''
 
     return True
 
@@ -166,8 +164,6 @@ def part2(data):
 
 
 
-def order(a,b):
-    return min(a,b), max(a,b)
 '''
 MEM = {}
 def check_old(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
@@ -237,5 +233,5 @@ def part2_old(data):
                     largest = area
             
     return largest
-'''
 
+'''
