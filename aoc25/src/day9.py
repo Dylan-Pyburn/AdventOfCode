@@ -23,9 +23,10 @@ def part1(data):
 
 #--------------------------------------------------------------------
 
-def getGridDimensions(reds):
+
+def getGridDimensions(points):
     maxX,maxY = 0, 0
-    for x,y in reds:
+    for x,y in points:
         if x > maxX:
             maxX = x
         if y > maxY:
@@ -44,10 +45,7 @@ def genGrid(points):
     grid.append([str(i) for i in range(maxX+1)])
     return grid
 
-def order(a,b):
-    return min(a,b), max(a,b)
-
-def getBorders(corners:list) -> set:
+def genBorder(corners:list) -> set:
     corners.append(corners[0])
     borders = set()
 
@@ -60,23 +58,123 @@ def getBorders(corners:list) -> set:
             y1,y2 = order(y1,y2)
             for y in range(y1, y2+1):
                 borders.add((x1,y))
-
         # horizontal
         elif y1 == y2:
             x1,x2 = order(x1,x2)
             for x in range(x1,x2+1):
                 borders.add((x,y1))
-
-
-
     return borders
 
-MEM = {}
-def check(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
+# coord compression
+points = []
+cpoints = []
+LX,LY = {},{}   # compressed coords
+RX,RY = {},{}   # origial coords
+
+def compress(points):
+    X,Y = set(x for x,_ in points), set(y for _,y in points)
+
+    for i,x in enumerate(sorted(X)):
+        LX[x] = i*2
+        RX[i*2] = x
+    for i,y in enumerate(sorted(Y)):
+        LY[y] = i*2
+        RY[i*2] = y
+
+def lookup(i):
+    return LX[points[i][0]],LY[points[i][1]]
+
+def fill(border:set):
+    shape = border.copy()
+
+    # find a point inside
+    mx, my = 10000, 10000
+    for x,_ in border:
+        mx = x if x < mx else mx
+    for y in [y for x,y in border if x == mx]:
+        my = y if y < my else my
+
+    x,y = mx+1, my+1
+    dir = [(-1,0),(1,0),(0,-1),(0,1)]
+    
+    check = [(x+dx,y+dy) for dx,dy in dir]
+
+    while len(check) > 0:
+        x,y = check.pop()
+
+        if (x,y) in shape:
+            continue
+        shape.add((x,y))
+
+        for dx,dy in dir:
+            check.append((x+dx,y+dy))    
+
+    return shape
+
+
+def check(shape, x1,y1,x2,y2):
+    x1,x2 = order(x1,x2)
+    y1,y2 = order(y1,y2)
     x3,y3 = x1,y2
     x4,y4 = x2,y1
 
-    perimeter = getBorders([(x1,y1), (x2,y2), (x3,y3),(x4,y4)])
+    perimeter = genBorder([(x1,y1), (x2,y2), (x3,y3),(x4,y4)])
+    
+
+    '''
+    for zx in range(x1,x2+1):
+        for zy in range(y1,y2+1):
+            if not (zx,zy) in shape:
+                return False
+    '''
+
+    return True
+
+
+def part2(data):
+    global points, cpoints
+    points = parse(data)
+    #grid   = genGrid(genBorder(points))
+    compress(points)
+    
+    cpoints = [lookup(i) for i in range(len(points))]
+    cborder = genBorder(cpoints)
+
+    cshape = fill(cborder)
+    #cgrid   = genGrid(cshape)
+
+    largest = 0
+    for a in range(len(cpoints)-1):
+        for b in range(1, len(cpoints)):
+            x1,y1 = cpoints[a]
+            x2,y2 = cpoints[b]
+
+            # much faster than checking the square first
+            xa,ya = RX[x1], RY[y1]
+            xb,yb = RX[x2], RY[y2]
+            area = (abs(xa-xb)+1) * (abs(ya-yb)+1)
+            if area > largest:
+                if check(cshape,x1,y1,x2,y2):
+            
+                    #print(area)
+                    largest = area
+            
+    return largest
+
+    return None
+
+
+
+
+def order(a,b):
+    return min(a,b), max(a,b)
+'''
+MEM = {}
+def check_old(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
+    x3,y3 = x1,y2
+    x4,y4 = x2,y1
+
+    perimeter = genBorder([(x1,y1), (x2,y2), (x3,y3),(x4,y4)])
     pcheck = set(b for b in borders if not b in MEM)
 
     for x,y in perimeter:
@@ -108,9 +206,7 @@ def check(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
 
     return all(MEM[(x,y)] for x,y in perimeter)
 
-
-
-def part2(data):
+def part2_old(data):
     corners = parse(data)
     borders = getBorders(corners)
 
@@ -133,9 +229,13 @@ def part2(data):
             # much faster than checking the square first
             area = (abs(x1-x2)+1) * (abs(y1-y2)+1)
             if area > largest:
-                if check(borders,maxX,maxY,x1,x2,y1,y2):
+
+                print("check")
+
+                if check_old(borders,maxX,maxY,x1,x2,y1,y2):
+                    print(area)
                     largest = area
             
     return largest
-
+'''
 
