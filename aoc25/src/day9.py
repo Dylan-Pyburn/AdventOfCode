@@ -163,8 +163,8 @@ def part2(data):
 
 
 
-
 '''
+
 MEM = {}
 def check_old(borders:set,maxX,maxY,x1,x2,y1,y2) -> bool:
     x3,y3 = x1,y2
