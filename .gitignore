@@ -1,5 +1,6 @@
-aoc25/src/__pychache__
+__pycache__/
 
+venv/
 *cookie.txt
 *.in
 
