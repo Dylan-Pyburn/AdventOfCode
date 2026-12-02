@@ -1,7 +1,5 @@
-import os
 import sys
 import time
-import requests
 
 SRC_DIR     = 'src/'
 INPUT_DIR   = 'input/'
