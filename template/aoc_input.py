@@ -1,23 +1,26 @@
 import sys
+import os
 import requests
 
-YEAR            = 2025
+YEAR            = 2026
 COOKIE_FILE     = 'cookie.txt'
-INPUT_DIR       = 'input/'
+INPUT_DIR       = 'input'
 
-def load_cookie():
+def load_cookie() -> str:
     with open(COOKIE_FILE, 'r') as infile:
         cookie = infile.readline().rstrip()
     return cookie
 
-def fetch_input(day):
+
+def fetch_input(day:int, cookie:str) -> None:
     url     = f'https://adventofcode.com/{YEAR}/day/{day}/input'
-    cookie  = load_cookie()
 
     print(f'fetching input for day {day}')
     response = requests.get(url, headers={'Cookie':cookie})
 
-    with open(f'{INPUT_DIR}{day}.in', 'w') as outfile:
+    os.makedirs(INPUT_DIR, exist_ok=True)
+
+    with open(f'{INPUT_DIR}/{day}.in', 'w') as outfile:
         text = response.text.rstrip()
         outfile.write(text)
 
@@ -26,8 +29,9 @@ if __name__ == '__main__':
     try:
         args    = sys.argv[1:]
         day     = int(args[0])
+        cookie  = load_cookie()
 
-        fetch_input(day)
+        fetch_input(day, cookie)
     
     except IndexError:
         print('run program with a day as arg')
