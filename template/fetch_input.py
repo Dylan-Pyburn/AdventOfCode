@@ -2,15 +2,14 @@ import sys
 import os
 import requests
 
-YEAR            = 2026
-COOKIE_FILE     = 'cookie.txt'
-INPUT_DIR       = 'input'
+YEAR        = 'REPLACE WITH YEAR'
+COOKIE_FILE = 'cookie.txt'
+INPUT_DIR   = 'input'
 
 def load_cookie() -> str:
     with open(COOKIE_FILE, 'r') as infile:
         cookie = infile.readline().rstrip()
     return cookie
-
 
 def fetch_input(day:int, cookie:str) -> None:
     url     = f'https://adventofcode.com/{YEAR}/day/{day}/input'
@@ -23,7 +22,6 @@ def fetch_input(day:int, cookie:str) -> None:
     with open(f'{INPUT_DIR}/{day}.in', 'w') as outfile:
         text = response.text.rstrip()
         outfile.write(text)
-
 
 if __name__ == '__main__':
     try:

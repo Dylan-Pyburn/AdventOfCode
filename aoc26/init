@@ -26,7 +26,7 @@ fi
 
 # download input if not found
 if [ ! -f $INPUT_FILE ]; then
-    python3 aoc_input.py $DAY
+    python3 fetch_input.py $DAY
     DID_SOMETHING=1
 fi
 
