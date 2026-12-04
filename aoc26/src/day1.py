@@ -1,4 +1,3 @@
-from contextlib import aclosing
 from typing import DefaultDict
 
 def parse(data):
