@@ -47,7 +47,7 @@ def part2(data):
     curr = COLORS['r']
     while any(v > 0 for v in counts.values()):
         # check 6 away, then 5, then 4... and so on
-        # while there is atleast one color left it's guarunteed to find something
+        # while there is atleast one color left it's guaranteed to find something
         for dx in range(6):
             next = (curr - dx) % 6
             if counts[next] > 0:
